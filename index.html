@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Time to Drink Water!</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="reminder-card vertical" id="reminder-card">
+    <div class="confetti" id="confetti">
+      <span style="--tx: -60px; --ty: -70px; --r: -120deg; background: #fb7185;"></span>
+      <span style="--tx: -30px; --ty: -90px; --r: 80deg; background: #facc15;"></span>
+      <span style="--tx: 0px; --ty: -95px; --r: -50deg; background: #2dd4bf;"></span>
+      <span style="--tx: 30px; --ty: -90px; --r: 140deg; background: #60a5fa;"></span>
+      <span style="--tx: 60px; --ty: -70px; --r: -90deg; background: #fb7185;"></span>
+      <span style="--tx: -45px; --ty: -40px; --r: 60deg; background: #2dd4bf;"></span>
+      <span style="--tx: 45px; --ty: -40px; --r: -140deg; background: #facc15;"></span>
+      <span style="--tx: -15px; --ty: -100px; --r: 100deg; background: #60a5fa;"></span>
+    </div>
+    <div class="header-container">
+      <h3 id="header-text">Excuse me!! 🔔</h3>
+      <div class="stats-line" id="stats-line">💧 0/8 today &nbsp; 🔥 0 day streak</div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill" style="width: 0%;"></div>
+      </div>
+    </div>
+    <div class="waiter-container">
+      <video class="waiter-video" src="assets/waiter.mp4" autoplay loop muted playsinline></video>
+    </div>
+    <div class="message-banner" id="message-banner"></div>
+    <div class="button-group vertical-buttons" id="button-group">
+      <button id="btn-completed" class="btn btn-primary">Completed</button>
+      <button id="btn-snooze" class="btn btn-secondary">Snooze (5m)</button>
+    </div>
+  </div>
+  <script src="renderer.js"></script>
+</body>
+</html>
