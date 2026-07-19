@@ -46,7 +46,7 @@ body {
 }
 
 .reminder-card.enter {
-  animation: waiterWalkIn 0.6s ease-out forwards;
+  animation: elephantWalkIn 0.6s ease-out forwards;
 }
 
 .header-container h3 {
@@ -124,9 +124,9 @@ body {
   animation: popIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-.waiter-container {
-  width: 80px;
-  height: 80px;
+.mascot-container {
+  width: 150px;
+  height: 92px;
   background: #ffffff;
   border-radius: 50%;
   overflow: hidden;
@@ -138,11 +138,11 @@ body {
   transition: transform 0.3s ease;
 }
 
-.waiter-container:hover {
+.mascot-container:hover {
   transform: scale(1.05);
 }
 
-.waiter-video {
+.mascot-video {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -206,11 +206,11 @@ body {
 }
 
 .reminder-card.enter.celebrate {
-  animation: waiterWalkIn 0.6s ease-out forwards, glowPulse 1.1s ease-in-out infinite;
+  animation: elephantWalkIn 0.6s ease-out forwards, glowPulse 1.1s ease-in-out infinite;
 }
 
 /* Animations */
-@keyframes waiterWalkIn {
+@keyframes elephantWalkIn {
   0% {
     transform: translateX(220px);
     opacity: 0;

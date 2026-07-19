@@ -3,6 +3,8 @@ const path = require('path');
 const store = require('./store');
 
 let mainWindow;
+let rainWindow;
+let rainHideTimer;
 let tray;
 let timerId;
 let data; // persisted stats/settings, loaded once app is ready
@@ -17,12 +19,12 @@ const IDLE_RECHECK_MS = 30 * 1000;
 let currentIntervalMs;
 
 const WAITER_LINES = [
-  'Excuse me!! 🔔',
+  'Splash! Water time! 🐘💦',
   'Ahem... thirsty? 💧',
-  'Yo bro, water time! 🧑‍🍳',
+  'Yo bro, water time! 🐘',
   'Hydration check! 🚰',
   'Water o\'clock! ⏰',
-  'Room service: H2O 🛎️',
+  'The elephant remembers! 🐘',
   'Knock knock, it\'s water time 🚪💧'
 ];
 
@@ -103,11 +105,59 @@ function createWindow() {
   });
 }
 
+function createRainOverlay() {
+  const { bounds } = screen.getPrimaryDisplay();
+
+  if (rainHideTimer) clearTimeout(rainHideTimer);
+  if (rainWindow) {
+    rainWindow.destroy();
+    rainWindow = null;
+  }
+
+  rainWindow = new BrowserWindow({
+    x: bounds.x,
+    y: bounds.y,
+    width: bounds.width,
+    height: bounds.height,
+    frame: false,
+    transparent: true,
+    alwaysOnTop: true,
+    skipTaskbar: true,
+    resizable: false,
+    movable: false,
+    focusable: false,
+    hasShadow: false,
+    show: false,
+    webPreferences: {
+      nodeIntegration: false,
+      contextIsolation: true
+    }
+  });
+
+  // Highest z-order so it shows above full-screen apps too, and never
+  // steals focus or intercepts clicks from whatever is underneath it.
+  rainWindow.setAlwaysOnTop(true, 'screen-saver');
+  rainWindow.setIgnoreMouseEvents(true, { forward: true });
+  rainWindow.loadFile('rain-overlay.html');
+
+  rainWindow.once('ready-to-show', () => {
+    if (rainWindow) rainWindow.showInactive();
+  });
+
+  rainHideTimer = setTimeout(() => {
+    if (rainWindow) {
+      rainWindow.destroy();
+      rainWindow = null;
+    }
+  }, 5800);
+}
+
 function showReminder() {
   if (!mainWindow) {
     createWindow();
   }
   ensureFreshDay();
+  createRainOverlay();
   mainWindow.show();
   mainWindow.webContents.send('reminder-shown', {
     quote: pick(WAITER_LINES),
